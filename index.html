@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasos para un Trabajo de Investigación - Arcade Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes para el estilo Arcade y Lectura Profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. CONFIGURACIÓN BASE ESTILO ARCADE */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #050510;
+            display: grid;
+            gap: 25px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            place-items: center;
+            padding: 40px 0;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #0a0a1a;
+            border: 4px solid #00f2ff;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4), inset 0 0 15px rgba(0, 242, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Lato', sans-serif;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+            color: #e0e0ff;
+        }
+
+        /* DECORACIÓN FONDO: GRID NEÓN */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(0, 242, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 242, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* 2. TIPOGRAFÍA */
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            margin: 0;
+            color: #00f2ff;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.7);
+        }
+
+        h1 { font-size: 60px; text-align: center; color: #ff007f; text-shadow: 0 0 15px rgba(255, 0, 127, 0.8); line-height: 1.2; }
+        
+        .slide-title {
+            font-size: 42px;
+            margin-bottom: 30px;
+            text-align: left;
+            width: 100%;
+            border-bottom: 2px solid #ff007f;
+            padding-bottom: 10px;
+        }
+
+        p, li { font-size: 20px; line-height: 1.4; color: #b0b0d0; }
+        .subtitle { font-size: 24px; color: #00f2ff; margin-top: 20px; text-align: center; }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* 3. LAYOUTS ESPECÍFICOS */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* BALDOSAS ESTILO "POWER-UP" */
+        .tiled-content { display: flex; gap: 30px; width: 100%; align-items: stretch; }
+        .tile {
+            background: rgba(20, 20, 40, 0.8);
+            border: 2px solid #ff007f;
+            border-radius: 0;
+            padding: 30px;
+            flex: 1;
+            text-align: center;
+            box-shadow: 5px 5px 0px #00f2ff;
+        }
+        .tile .icon { font-size: 50px; color: #00f2ff; margin-bottom: 15px; }
+        .tile h3 { font-size: 24px; margin-bottom: 10px; color: #fff; }
+
+        /* TABLA ARCADE */
+        table { width: 100%; border-collapse: collapse; background: rgba(0, 0, 0, 0.5); }
+        th { background: #ff007f; color: #fff; padding: 15px; font-family: 'Orbitron'; font-size: 18px; }
+        td { border: 1px solid #00f2ff; padding: 15px; text-align: left; }
+
+        /* ESTILO LISTAS ARCADE */
+        .bullet-list { list-style: none; padding: 0; }
+        .bullet-list li { 
+            position: relative; 
+            padding-left: 45px; 
+            margin-bottom: 25px; 
+            border-left: 4px solid #ff007f; 
+            background: rgba(255, 0, 127, 0.05);
+            padding: 15px 15px 15px 45px;
+        }
+        .bullet-list li i { position: absolute; left: 15px; top: 18px; color: #00f2ff; font-size: 20px; }
+
+        /* SECCIÓN TÍTULO NIVEL */
+        .section-title-layout { text-align: center; }
+        .section-title-layout h2 { font-size: 70px; margin-bottom: 10px; }
+        .section-title-layout .level-badge {
+            display: inline-block;
+            background: #ff007f;
+            color: #fff;
+            padding: 5px 20px;
+            font-family: 'Orbitron';
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Portada Arcade -->
+<div class="slide-container" id="slide1">
+    <div class="content-area" style="align-items: center;">
+        <div style="margin-bottom: 30px; font-size: 100px; color: #f1c40f;">
+             <i class="fas fa-gamepad"></i>
+        </div>
+        <h1>PASOS PARA UN TRABAJO DE INVESTIGACIÓN</h1>
+        <p class="subtitle">Manual de Supervivencia Académica</p>
+        <p style="margin-top: 50px; font-family: 'Orbitron'; color: #ff007f; letter-spacing: 5px; animation: blink 1s infinite;">INSERT COIN TO START</p>
+    </div>
+</div>
+
+<!-- Slide 2: Nivel 1 - El Concepto -->
+<div class="slide-container" id="slide2">
+    <div class="section-title-layout">
+        <div class="level-badge">NIVEL 1</div>
+        <h2>INTRODUCCIÓN</h2>
+        <p style="font-size: 28px;">Entendiendo la misión</p>
+    </div>
+</div>
+
+<!-- Slide 3: Definición -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">¿Qué es un trabajo de investigación?</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="tile">
+                <div class="icon"><i class="fas fa-scroll"></i></div>
+                <h3>Concepto</h3>
+                <p>Es un proceso sistemático para obtener información relevante y presentarla de manera clara y profesional.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-trophy"></i></div>
+                <h3>Utilidad</h3>
+                <p>Sirve como método de evaluación académica y como herramienta para obtener datos valiosos en el mundo laboral.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Nivel 2 - Los Pasos -->
+<div class="slide-container" id="slide4">
+    <div class="section-title-layout">
+        <div class="level-badge">NIVEL 2</div>
+        <h2>LA GUÍA DE PASOS</h2>
+        <p style="font-size: 28px;">El camino del investigador</p>
+    </div>
+</div>
+
+<!-- Slide 5: Pasos Iniciales -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Fase Inicial: Planificación</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fas fa-question-circle"></i></div>
+                <h3>1. Necesidad</h3>
+                <p>¿Qué queremos saber? Identifica la duda inicial.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-crosshairs"></i></div>
+                <h3>2. Tema</h3>
+                <p>Selección detallada del problema a investigar.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-archive"></i></div>
+                <h3>3. Documentación</h3>
+                <p>Consulta de investigaciones previas publicadas.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Pasos de Desarrollo -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Fase Media: Desarrollo</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fas fa-map"></i></div>
+                <h3>4. Plan de Trabajo</h3>
+                <p>Esquematiza detalladamente cómo trabajarás.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-flask"></i></div>
+                <h3>5. Campo</h3>
+                <p>Ejecución de la investigación práctica y recolección.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-pen-nib"></i></div>
+                <h3>6. Redacción</h3>
+                <p>Escritura formal del trabajo realizado.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Pasos Finales -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">Fase Final: Resultados</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="tile">
+                <div class="icon"><i class="fas fa-check-double"></i></div>
+                <h3>7. Conclusiones</h3>
+                <p>Elaboración de las tesis finales y resultados clave.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-microphone-alt"></i></div>
+                <h3>8. Presentación</h3>
+                <p>Comunicación efectiva de los hallazgos a la audiencia.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Nivel 3 - Estructura -->
+<div class="slide-container" id="slide8">
+    <div class="section-title-layout">
+        <div class="level-badge">NIVEL 3</div>
+        <h2>ANATOMÍA</h2>
+        <p style="font-size: 28px;">Partes esenciales del documento</p>
+    </div>
+</div>
+
+<!-- Slide 9: Estructura Detalle -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">Componentes Obligatorios</h2>
+    <div class="content-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>Apartado</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Portada e Índice</td>
+                    <td>Identificación del autor y guía de navegación.</td>
+                </tr>
+                <tr>
+                    <td>Introducción</td>
+                    <td>Propósito y objetivos de la investigación.</td>
+                </tr>
+                <tr>
+                    <td>Desarrollo</td>
+                    <td>Núcleo de datos, conceptos e ideas contextualizadas.</td>
+                </tr>
+                <tr>
+                    <td>Conclusiones</td>
+                    <td>Resultados finales y futuras líneas de estudio.</td>
+                </tr>
+                <tr>
+                    <td>Bibliografía</td>
+                    <td>Lista alfabética de fuentes bajo normas académicas.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Slide 10: Estilo y Consejos -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">Estilo del Jugador Pro</h2>
+    <div class="content-area">
+        <ul class="bullet-list">
+            <li><i class="fas fa-user-friends"></i> <strong>Tercera Persona:</strong> Mantén la objetividad profesional en todo momento.</li>
+            <li><i class="fas fa-font"></i> <strong>Lenguaje Formal:</strong> Ajusta el tono según tu audiencia final.</li>
+            <li><i class="fas fa-ban"></i> <strong>Sin Ambigüedades:</strong> Evita términos vagos y el exceso de citas textuales.</li>
+            <li><i class="fas fa-image"></i> <strong>Visuales:</strong> Enriquece el desarrollo con esquemas e infografías.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Slide 11: High Score -->
+<div class="slide-container" id="slide11">
+    <div class="section-title-layout">
+        <h2 style="color: #ff007f;">HIGH SCORE</h2>
+        <div style="font-size: 50px; margin: 20px 0;">🏆 999,999</div>
+        <p style="font-size: 30px;">¡Investigación Completada con Éxito!</p>
+        <p style="margin-top: 40px; font-family: 'Orbitron'; color: #00f2ff;">GAME OVER - PLAYER 1 WINS</p>
+    </div>
+</div>
+
+<style>
+    @keyframes blink {
+        0% { opacity: 1; }
+        50% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+</style>
+
+</body>
+</html>
